@@ -1,0 +1,33 @@
+✗ mestrado-ufcg (main) ✗ /home/tiduswr/miniconda3/envs/recbole/bin/python /home/tiduswr/mestrado/mestrado-ufcg/run.py
+14 Dec 22:03    INFO  --- INICIANDO EXPERIMENTO MIG-DEEPFM ---
+14 Dec 22:04    INFO  [Training]: train_batch_size = [2048] train_neg_sample_args: [{'distribution': 'uniform', 'sample_num': 1, 'dynamic': False, 'alpha': 1.0, 'candidate_num': 0}]
+14 Dec 22:04    INFO  [Evaluation]: eval_batch_size = [4096] eval_args: [{'split': {'RS': [0.8, 0.1, 0.1]}, 'order': 'TO', 'group_by': 'user', 'mode': {'valid': 'uni1', 'test': 'uni1'}}]
+🔌 Tentando carregar mapa de similaridade MIG...
+✅ Mapa MIG gerado para 0 usuários.
+14 Dec 22:04    INFO  
+>>> FASE 1: Pre-training do Backbone (DeepFM) <<<
+Train     0: 100%|██████████████████████| 3624/3624 [01:47<00:00, 33.79it/s, GPU RAM: 1.43 G/7.62 G]
+14 Dec 22:06    INFO  epoch 0 training [time: 107.25s, train loss: 2296.9541]
+Evaluate   : 100%|█████████████████████| 2784/2784 [00:09<00:00, 296.74it/s, GPU RAM: 1.43 G/7.62 G]
+14 Dec 22:06    INFO  epoch 0 evaluating [time: 9.45s, valid_score: 0.860900]
+14 Dec 22:06    INFO  valid result: 
+auc : 0.8609    logloss : 0.6034
+14 Dec 22:06    INFO  Saving current: saved/MIGDeepFM-Dec-14-2025_22-04-28.pth
+14 Dec 22:06    INFO  Fase 1 Concluída. Melhor modelo salvo em: saved/MIGDeepFM-Dec-14-2025_22-04-28.pth
+14 Dec 22:06    INFO  
+>>> FASE 2: Treinando Adaptadores MIG (Congelando Backbone) <<<
+Train     0: 100%|██████████████████████| 3624/3624 [00:36<00:00, 97.98it/s, GPU RAM: 1.43 G/7.62 G]
+14 Dec 22:07    INFO  epoch 0 training [time: 36.99s, train loss: 2128.4819]
+Evaluate   : 100%|█████████████████████| 2784/2784 [00:09<00:00, 302.14it/s, GPU RAM: 1.43 G/7.62 G]
+14 Dec 22:07    INFO  epoch 0 evaluating [time: 9.28s, valid_score: 0.860400]
+14 Dec 22:07    INFO  valid result: 
+auc : 0.8604    logloss : 0.6037
+14 Dec 22:07    INFO  Saving current: saved/MIGDeepFM-Dec-14-2025_22-06-26.pth
+14 Dec 22:07    INFO  
+>>> FASE 3: Avaliação Final (Test Set) <<<
+14 Dec 22:07    INFO  Loading model structure and parameters from saved/MIGDeepFM-Dec-14-2025_22-06-26.pth
+Evaluate   : 100%|█████████████████████| 2784/2784 [00:09<00:00, 291.73it/s, GPU RAM: 1.43 G/7.62 G]
+14 Dec 22:07    INFO  Resultado Final MIG-DeepFM: OrderedDict([('auc', 0.8106), ('logloss', 0.6374)])
+
+
+vou testar o cold start agora, esse é o base

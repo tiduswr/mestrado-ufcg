@@ -1,0 +1,81 @@
+# =========================================================
+# 1. CONFIGURAÇÃO DOS DADOS
+# =========================================================
+# Aponta para a pasta onde o script salvou os arquivos
+dataset: freelancer_project
+
+# Separadores usados no seu script de geração
+field_separator: ","
+seq_separator: "|"
+
+# CRUCIAL: Mapeamento exato das colunas que existem nos seus CSVs
+load_col:
+    inter: [user_id, item_id, rating, timestamp]
+    user: [user_id, country, hourlyrate, reputation, user_skills]
+    item: [item_id, owner_id, project_language, budget_avg, required_skills]
+
+# =========================================================
+# 2. DEFINIÇÃO DE CAMPOS E TIPOS
+# =========================================================
+# Campos Principais
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+
+# User Features
+country_type: token             # Cria embedding de categoria
+hourlyrate_type: float          # Cria embedding de valor contínuo
+reputation_type: float          # Cria embedding de valor contínuo
+user_skills_type: token_seq     # SEQUÊNCIA: Vital para sua GRU funcionar
+
+# Item Features
+owner_id_type: token
+project_language_type: token
+budget_avg_type: float
+required_skills_type: token_seq
+
+# =========================================================
+# 3. CONFIGURAÇÃO DO MODELO (MIGDeepFM)
+# =========================================================
+model: MIGDeepFM
+embedding_size: 64
+
+# MLP do DeepFM
+mlp_hidden_size: [128, 64, 32] 
+dropout_prob: 0.2
+
+# =========================================================
+# 4. TREINAMENTO E AVALIAÇÃO
+# =========================================================
+epochs: 1
+train_batch_size: 2048
+eval_batch_size: 4096
+learning_rate: 0.001
+
+# Loss BCE é a correta para CTR/Click Prediction
+loss_type: 'BCE' 
+
+# Métricas de Classificação Binária
+metrics: ['AUC', 'LogLoss']
+valid_metric: AUC
+valid_metric_bigger: True
+
+# Amostragem de Negativos (1 positivo : 1 negativo)
+train_neg_sample_args:
+    distribution: uniform
+    sample_num: 1
+    dynamic: False
+
+# Para cada 1 positivo amostrar 1 negativo
+eval_args:
+    split: {'RS': [0.8, 0.1, 0.1]}
+    order: TO
+    group_by: user
+    mode: uni1
+
+# 3. Certifique-se que a avaliação está configurada para 1 negativo
+eval_neg_sample_args:
+    distribution: uniform
+    sample_num: 1
