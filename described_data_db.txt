@@ -1,0 +1,90 @@
+============================================================
+RESUMO DO BANCO DE DADOS: freelancers.db
+Tamanho em disco: 16.74 GB
+============================================================
+
+📊 TABELA: users_main
+   Total de registros: 3.000
+   Nome                 | Tipo         | PK?
+   ----------------------------------------
+   user_id              | INT          | 
+   username             | TEXT         | 
+   public_name          | TEXT         | 
+   country              | TEXT         | 
+   city                 | TEXT         | 
+   hourlyrate           | REAL         | 
+   freelancer_reputation | REAL         | 
+   tagline              | TEXT         | 
+   user_profile         | TEXT         | 
+   total_earnings       | REAL         | 
+   no_reviews           | INT          | 
+   latitude             | REAL         | 
+   longitude            | REAL         | 
+   is_freelancer        | INT          | 
+   Exemplo de dado: (759, 'graphobia', 'graphobia', 'Germany', 'Berlin', 30.0, 2.665833551613167, 'Webdesign | Mediadesign', 'I am a media designer who specializes in the conception and development of creative websites, multimedia ,html5 and wordpress productions.\n\nProgramming languages:\nPHP, Perl, JavaScript, Lingo, Actionscript \n\nDatabases:\nMYSQL \n\nScript languages:\nHTML4, HTML5, CSS2, CSS3, DHTML\n\nPicture processing: \nPhotoshop, Fireworks\n\nVideo processing:\nPremiere, After Effects\n\nVector graphics and layout: \nFreehand, QuarkXPress, Indesign, Illustrator\n\nWebtools:\nNotepad ++, Dreamweaver, Filezilla\n\n2D-Animation:\nAnimate CC, Flash\n\n3D-Animation:\nLightwave\n\nAudio treatment: \nAudacity, Sound Forge', 36151.0, 459, 52.520007, 13.404954, 1)
+
+------------------------------------------------------------
+
+📊 TABELA: users_skills
+   Total de registros: 1.766.292
+   Nome                 | Tipo         | PK?
+   ----------------------------------------
+   id                   | INT          | 
+   user_id              | INT          | 
+   skill_id             | INT          | 
+   rep_score            | REAL         | 
+   skill_job_count      | INT          | 
+   Exemplo de dado: (362, 7852747, 1063, 1112.0, 5)
+
+------------------------------------------------------------
+
+📊 TABELA: projects_main
+   Total de registros: 762.308
+   Nome                 | Tipo         | PK?
+   ----------------------------------------
+   project_id           | INTEGER      | 🔑
+   owner_id             | INTEGER      | 
+   title                | TEXT         | 
+   status               | TEXT         | 
+   sub_status           | TEXT         | 
+   seo_url              | TEXT         | 
+   description          | TEXT         | 
+   time_submitted       | INTEGER      | 
+   language             | TEXT         | 
+   frontend_project_status | TEXT         | 
+   budget_minimum       | REAL         | 
+   budget_maximum       | REAL         | 
+   Exemplo de dado: (21611, 50164, 'System Tray Application - vb.net', 'closed', 'closed_awarded', 'Visual-Basic-NET/System-Tray-Application-net', "Urgent need to develop a system tray application that sends static tcp/ip message to host as heartbeat and receives messages for popup display to user. If incomming message has local id, then the application will show popup.\r\n\r\nThe application, listening on a tcp/ip port will popup with information from remote mysql database and display remote jpg file (from web site) on the form.\r\n\r\n\r\nSource code review, must be maintainable. \r\n\r\nLooking for very fast turnaround on this, within a week.\r\n\nI must emphasize that the the timeframe I am looking for is about 1 week. I have included some more information in the form of a rough specification.\r\n\r\nIf you have questions, please ask.\r\n\r\nThere may be additional add on work later.\nI'm not sure if I made it clear. But for this project, the source code will be handed over. It will be reviewed for clarity.", 1121197584, 'en', 'complete', 100.0, 300.0)
+
+------------------------------------------------------------
+
+📊 TABELA: project_jobs
+   Total de registros: 2.951.045
+   Nome                 | Tipo         | PK?
+   ----------------------------------------
+   id                   | INTEGER      | 🔑
+   project_id           | INTEGER      | 
+   job_id               | INTEGER      | 
+   Exemplo de dado: (1, 21611, 14)
+
+------------------------------------------------------------
+
+📊 TABELA: project_bids
+   Total de registros: 4.640.697
+   Nome                 | Tipo         | PK?
+   ----------------------------------------
+   bid_id               | INTEGER      | 🔑
+   bidder_id            | INTEGER      | 
+   project_id           | INTEGER      | 
+   project_owner_id     | INTEGER      | 
+   description          | TEXT         | 
+   submitdate           | INTEGER      | 
+   time_submitted       | INTEGER      | 
+   award_status         | TEXT         | 
+   time_awarded         | INTEGER      | 
+   frontend_bid_status  | TEXT         | 
+   score                | INTEGER      | 
+   bid_rank             | INTEGER      | 
+   Exemplo de dado: (476714, 34205, 23765, 66927, 'we can give you a home page and an inner page within 2 days. view pm for our portfolio.', 1123857522, 1123857522, None, None, None, None, None)
+
+------------------------------------------------------------
